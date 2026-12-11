@@ -1,0 +1,1 @@
+with new_shop as (insert into public.shops (name, area, is_open) values ('Ntuzuma Express Counter', 'Ntuzuma, Durban', true) returning id) insert into public.products (shop_id, title, price_zar, stock_qty, active) select id, 'Fast Charger & Cable Kit', 149.00, 12, true from new_shop returning id, shop_id, title, price_zar, stock_qty;
